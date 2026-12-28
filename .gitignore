@@ -1,0 +1,25 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Raw captured RF audio archives (hundreds of MBs per multi-hour session)
+data/sessions/**/audios/*.wav
+*.wav
+
+# Local native driver binaries
+tools/rtl-sdr/*.dll
+tools/rtl-sdr/*.exe
+tools/rtl-sdr/*.lib
+tools/rtl-sdr/*.exp
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

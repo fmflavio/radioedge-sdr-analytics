@@ -1,0 +1,114 @@
+{
+  "session_start": "2026-05-25 22:18:36",
+  "session_end": "2026-05-26 06:30:17",
+  "total_captured_wav_chunks": 379,
+  "valid_transcribed_chunks": 367,
+  "filtered_static_chunks": 12,
+  "raw_word_count": 39374,
+  "benchmark": {
+    "segments_processed": 367,
+    "total_filtered_tokens": 17328,
+    "unique_vocabulary": 7232,
+    "total_ontology_detections": 1146,
+    "elapsed_seconds": 5.278,
+    "peak_ram_mb": 18.08,
+    "top_unigrams": [
+      [
+        "senado",
+        194
+      ],
+      [
+        "dia",
+        170
+      ],
+      [
+        "rádio",
+        153
+      ],
+      [
+        "mundo",
+        89
+      ],
+      [
+        "brasil",
+        88
+      ],
+      [
+        "vida",
+        78
+      ],
+      [
+        "amor",
+        71
+      ],
+      [
+        "música",
+        67
+      ],
+      [
+        "brasília",
+        63
+      ],
+      [
+        "hora",
+        59
+      ]
+    ],
+    "top_ontology": [
+      [
+        "Politics & Legislative Affairs",
+        429
+      ],
+      [
+        "Culture & Entertainment",
+        301
+      ],
+      [
+        "Journalism & Public Utility",
+        193
+      ],
+      [
+        "Economics & Finance",
+        64
+      ],
+      [
+        "Public Safety & Crime",
+        41
+      ],
+      [
+        "Sports",
+        40
+      ],
+      [
+        "Religion & Faith",
+        36
+      ],
+      [
+        "Traffic & Logistics",
+        25
+      ],
+      [
+        "Society & Events",
+        17
+      ]
+    ]
+  },
+  "regime_night_22_02": {
+    "chunks": 206,
+    "ontology_hits": 438,
+    "hits_per_chunk": 2.13,
+    "politics_pct": 23.5,
+    "culture_pct": 40.9,
+    "journalism_pct": 13.0,
+    "economics_pct": 2.3
+  },
+  "regime_morning_03_06": {
+    "chunks": 161,
+    "ontology_hits": 708,
+    "hits_per_chunk": 4.4,
+    "politics_pct": 46.0,
+    "culture_pct": 17.2,
+    "journalism_pct": 19.2,
+    "economics_pct": 7.6
+  }
+}

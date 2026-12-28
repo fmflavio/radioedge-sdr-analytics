@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use RadioEdge or its broadcast dataset in your research, please cite our work."
+title: "RadioEdge: An Edge-AI Software-Defined Radio Pipeline for Automated FM Broadcast Transcription and Semantic Monitoring"
+license: GPL-3.0-only
+type: software
+authors:
+  - family-names: "de Farias"
+    given-names: "Flávio Miranda"
+    affiliation: "Federal Institute of Acre (IFAC)"
+  - family-names: "Bellona"
+    given-names: "Thay Guimarães"
+    affiliation: "Federal Institute of Acre (IFAC)"
+  - family-names: "Muchaluat-Saade"
+    given-names: "Débora C."
+    affiliation: "Fluminense Federal University (UFF)"
+keywords:
+  - Software-Defined Radio
+  - RTL-SDR
+  - Edge AI
+  - Automatic Speech Recognition
+  - Whisper
+  - Broadcast Monitoring
+  - Audio as Data

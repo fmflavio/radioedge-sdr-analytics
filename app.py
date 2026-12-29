@@ -67,7 +67,8 @@ QMainWindow {
     color: #e2e8f0;
     font-family: 'Segoe UI', system-ui, sans-serif;
 }
-QWidget { font-size: 13px; }
+QWidget { font-size: 13px; color: #e2e8f0; }
+QLabel { color: #e2e8f0; }
 QTabWidget::pane {
     border: 1px solid #2d3748;
     background-color: #1a202c;
@@ -272,7 +273,7 @@ class MainWindow(QMainWindow):
         lay_tuner.setSpacing(16)
         lay_tuner.setContentsMargins(14, 18, 14, 14)
 
-        grp_rf = QGroupBox("RF Tuner & WBFM Demodulator")
+        grp_rf = QGroupBox("RF Tuner && WBFM Demodulator")
         lay_rf = QVBoxLayout(grp_rf)
         lay_rf.setSpacing(10)
 
@@ -289,7 +290,7 @@ class MainWindow(QMainWindow):
         self.spin_freq.setSingleStep(0.1)
         self.spin_freq.setValue(DEFAULT_FREQ_MHZ)
         self.spin_freq.setSuffix(" MHz")
-        self.spin_freq.setFixedWidth(100)
+        self.spin_freq.setFixedWidth(112)
         self.spin_freq.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.spin_freq.valueChanged.connect(self._on_freq_spin)
 
@@ -447,7 +448,7 @@ class MainWindow(QMainWindow):
         lay_edge.addWidget(grp_pipe)
         lay_edge.addStretch()
 
-        tabs.addTab(tab_edge, qta.icon("fa5s.cogs", color="#a0aec0"), "Edge AI & NLP")
+        tabs.addTab(tab_edge, qta.icon("fa5s.cogs", color="#a0aec0"), "Edge AI && NLP")
         side_col.addWidget(tabs)
         root_layout.addWidget(sidebar)
 

@@ -9,6 +9,12 @@
 
 Designed under the *"Audio as Data"* empirical research paradigm, RadioEdge transforms volatile analog terrestrial radio broadcasts into auditable, timestamped text corpora, lexical frequency matrices, and thematic regime-shift dashboards for broadcast compliance auditing, media monitoring, and computational social science.
 
+<p align="center">
+  <img src="./assets/radioedge_gui_en.png" alt="RadioEdge English PyQt6 Desktop Workstation" width="96%"/>
+  <br/>
+  <em>Figure 1 — RadioEdge native PyQt6 desktop workstation displaying real-time 4,096-point FFT Power Spectral Density (100.9 MHz WBFM carrier), configurable ITU-R de-emphasis (75 µs / 50 µs), and live Edge-ASR/NLP telemetry.</em>
+</p>
+
 ---
 
 ## ✨ Key Architectural Highlights
@@ -30,28 +36,23 @@ Designed under the *"Audio as Data"* empirical research paradigm, RadioEdge tran
 
 ## 🏗️ End-to-End Pipeline
 
-```text
-┌───────────────────┐   USB I/Q    ┌──────────────────────────┐   SPSC Ring   ┌───────────────────┐
-│  Dipole Antenna   │ 1.024 MS/s   │   Stateful WBFM DSP      │──────────────▸│ Live Audio Output │
-│  + RTL-SDR V4     │─────────────▸│  ÷4 IQ -> Butterworth -> │               │   (sounddevice)   │
-└───────────────────┘ (262k blk)   │  Polar Demod -> ÷8 + τ   │               └───────────────────┘
-                                   └─────┬──────────────┬─────┘
-                            4,096-pt FFT │              │ 76.8 s WAV Chunks (32 kHz PCM)
-                                         ▼              ▼
-                                ┌─────────────────┐  ┌──────────────────────────┐
-                                │ PyQt6/pyqtgraph │  │  Local Whisper ASR Pool  │
-                                │  Live PSD Plot  │  │ (Anti-Hallucination Flt) │
-                                └─────────────────┘  └────────────┬─────────────┘
-                                                                  │ Mutex-Synced CSV
-                                                                  ▼
-                                                     ┌──────────────────────────┐
-                                                     │   Edge-NLP & Ontology    │
-                                                     │ Unigrams/Bigrams/Regimes │
-                                                     │ 300-DPI PNG & Vector PDF │
-                                                     └──────────────────────────┘
-```
+<p align="center">
+  <img src="./assets/architecture_pipeline.png" alt="RadioEdge Multi-Threaded Edge Architecture" width="98%"/>
+</p>
 
 For full software engineering specifications, thread concurrency invariants, and mathematical formulations, see **[ARCHITECTURE.md](./ARCHITECTURE.md)**.
+
+---
+
+## 📊 Empirical Field Validation Showcase (8.5-Hour 100.9 MHz Capture)
+
+To validate long-running edge stability without cloud dependencies, RadioEdge monitored a live **100.9 MHz public legislative FM broadcaster** continuously for **8.5 hours** overnight (22:18 to 06:30 UTC-5), capturing **379 deterministic 76.8-s WAV segments** with zero USB buffer overruns, automatically rejecting **12 static/non-vocal segments (3.2%)**, and transcribing **367 speech segments (39,374 words)** within a **18.1 MB** peak Python analytics heap footprint:
+
+| Chronological Telemetry & 03:00 Regime Shift | Nine-Domain Ontological Distribution ($N = 1{,}146$) |
+| :---: | :---: |
+| ![Temporal Dynamics](./data/sessions/session_20260525_2212/analytics/fig3_temporal_dynamics.png) | ![Ontological Domains](./data/sessions/session_20260525_2212/analytics/fig5_ontological_domains.png) |
+| **Top Extracted Broadcast Entities (Unigrams)** | **Top Multi-Word Broadcast Expressions (Bigrams)** |
+| ![Top Entities](./data/sessions/session_20260525_2212/analytics/fig1_top_entities.png) | ![Bigram Expressions](./data/sessions/session_20260525_2212/analytics/fig2_bigram_expressions.png) |
 
 ---
 

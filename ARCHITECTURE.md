@@ -2,6 +2,10 @@
 
 ## 1. System Overview
 
+<p align="center">
+  <img src="./assets/architecture_pipeline.png" alt="RadioEdge Decoupled Multi-Threaded Architecture" width="98%"/>
+</p>
+
 **RadioEdge** implements a decoupled, three-tier local edge-computing architecture for continuous analog FM broadcast monitoring:
 
 1. **Physical & Baseband DSP Tier (`src/dsp_engine.py`):** Interfaces with commodity RTL2832U / R828D tuners (RTL-SDR V4) at $f_s = 1.024\text{ MS/s}$, performing multi-stage decimation, stateful channel filtering, polar FM demodulation, ITU de-emphasis, and lock-free audio ring buffering.
